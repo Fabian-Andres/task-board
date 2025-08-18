@@ -1,27 +1,35 @@
 "use client"
 
 import type { ColumnDef } from "@tanstack/react-table"
+import type { Task } from "~/src/types"
 
-// This type is used to define the shape of our data.
-// You can use a Zod schema here if you want.
-export type Payment = {
-  id: string
-  amount: number
-  status: "pending" | "processing" | "success" | "failed"
-  email: string
-}
-
-export const columns: ColumnDef<Payment>[] = [
+export const columns: ColumnDef<Task>[] = [
+  {
+    accessorKey: "title",
+    header: "Title",
+  },
+  {
+    accessorKey: "description",
+    header: "Description",
+  },
   {
     accessorKey: "status",
     header: "Status",
   },
   {
-    accessorKey: "email",
-    header: "Email",
+    accessorKey: "priority",
+    header: "Priority",
   },
   {
-    accessorKey: "amount",
-    header: "Amount",
+    accessorKey: "dueDate",
+    header: "Due Date",
+  },
+  {
+    accessorKey: "createdAt",
+    header: "Created",
+  },
+  {
+    accessorKey: "actions",
+    header: "",
   },
 ]

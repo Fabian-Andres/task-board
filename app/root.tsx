@@ -37,7 +37,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <header>
           <Navigation />
         </header>
-        <main className='mx-auto flex w-full max-w-4xl min-w-0 flex-1 flex-col gap-8 px-4 py-6'>
+        <main className='mx-auto flex w-full max-w-6xl min-w-0 flex-1 flex-col gap-8 px-5 py-6'>
           {children}
         </main>
         <ScrollRestoration />
