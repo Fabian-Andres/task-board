@@ -23,6 +23,7 @@ import { TASK_PRIORITIES, TASK_STATUSES } from "@/lib/task-utils"
 import type { Task, TaskFormData } from "@/types"
 import { DialogDescription } from "@radix-ui/react-dialog"
 import { useState } from "react"
+import { DatePicker } from "~/src/components/ui/date-picker"
 
 interface CreateTaskDialogProps {
   open: boolean
@@ -168,11 +169,14 @@ export function CreateTaskDialog({
 
           <div className='space-y-2'>
             <Label htmlFor='dueDate'>Due Date</Label>
-            <Input
-              id='dueDate'
-              type='date'
-              value={formData.dueDate}
-              onChange={(e) => handleChange("dueDate", e.target.value)}
+            <DatePicker
+              value={formData.dueDate ? new Date(formData.dueDate) : undefined}
+              onChange={(date: Date | undefined) =>
+                handleChange("dueDate", date ? date.toISOString() : "")
+              }
+              required
+              error={errors.dueDate}
+              disabledDates={(date) => date < new Date()}
             />
           </div>
 
