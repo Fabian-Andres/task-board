@@ -2,7 +2,13 @@
 
 import { mockApi } from "@/lib/mock-api"
 import { filterTasks, generateId, sortTasks } from "@/lib/task-utils"
-import type { Task, TaskFilters, TaskSort } from "@/types"
+import type {
+  Task,
+  TaskFilters,
+  TaskPriority,
+  TaskSort,
+  TaskStatus,
+} from "@/types"
 import { useCallback, useEffect, useMemo, useState } from "react"
 
 const TASKS_STORAGE_KEY = "tasks-storage"
@@ -197,12 +203,34 @@ export function useTasks() {
     }
   }, [filteredAndSortedTasks.length, currentPage, itemsPerPage])
 
+  const taskStats = useMemo(() => {
+    const total = tasks.length
+    const byStatus = tasks.reduce(
+      (acc, task) => {
+        acc[task.status] = (acc[task.status] || 0) + 1
+        return acc
+      },
+      {} as Record<TaskStatus, number>
+    )
+
+    const byPriority = tasks.reduce(
+      (acc, task) => {
+        acc[task.priority] = (acc[task.priority] || 0) + 1
+        return acc
+      },
+      {} as Record<TaskPriority, number>
+    )
+
+    return { total, byStatus, byPriority }
+  }, [tasks])
+
   return {
     tasks: paginatedTasks,
     allTasks: tasks,
     filteredTasks: filteredAndSortedTasks,
     filters,
     sort,
+    taskStats,
     paginationInfo,
     isLoading,
     error,

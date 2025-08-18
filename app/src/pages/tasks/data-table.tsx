@@ -32,7 +32,7 @@ import {
 import { memo, useCallback, useState } from "react"
 import { NavLink } from "react-router"
 import { Badge } from "~/src/components/ui/badge"
-import type { Task } from "~/src/types"
+import type { Task, TaskStatus } from "~/src/types"
 
 import {
   DropdownMenu,
@@ -69,7 +69,7 @@ interface DataTableProps<TData, TValue> {
   onPaginationChange?: (page: number, perPage?: number) => void
 }
 
-const IconStatus = ({ status }: { status: string }) => {
+export const IconStatus = ({ status }: { status: TaskStatus }) => {
   if (status === "Done") {
     return <CheckCircle2Icon className='text-green-500' />
   }

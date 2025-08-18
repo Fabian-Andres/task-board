@@ -41,3 +41,10 @@ export interface PaginationInfo {
   hasNextPage: boolean
   hasPreviousPage: boolean
 }
+export interface TaskStats {
+  total: number
+  completed: number
+  inProgress: number
+  todo: number
+  overdue: number
+}

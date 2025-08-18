@@ -5,17 +5,22 @@ import { Button } from "@/components/ui/button"
 import { useTasks } from "@/hooks/use-tasks"
 import { AlertCircle, Plus } from "lucide-react"
 import { useCallback, useEffect, useState } from "react"
-import { TaskTableSkeleton } from "~/src/components/task-table-skeleton"
+import {
+  TaskStatsSkeleton,
+  TaskTableSkeleton,
+} from "~/src/components/task-skeleton"
 import { columns } from "./colums"
 import { CreateTaskDialog } from "./create-task-dialog"
 import { DataTable } from "./data-table"
 import { TaskFilters } from "./task-filters"
+import { TaskStats } from "./task-stats"
 
 export function TasksPage() {
   const {
     tasks,
     filters,
     sort,
+    taskStats,
     paginationInfo,
     isLoading,
     error,
@@ -92,6 +97,11 @@ export function TasksPage() {
           </AlertDescription>
         </Alert>
       )}
+
+      {/* Stats */}
+      <section aria-label='Task statistics'>
+        {isLoading ? <TaskStatsSkeleton /> : <TaskStats stats={taskStats} />}
+      </section>
 
       {/* Filters and Sorting */}
       <section aria-label='Task filters and sorting'>
