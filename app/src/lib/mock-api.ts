@@ -10,8 +10,8 @@ const MOCK_TASKS: Task[] = [
     status: "Done",
     priority: "High",
     dueDate: new Date("2025-10-15"),
-    createdAt: new Date("2025-09-10"),
-    updatedAt: new Date("2025-09-12"),
+    createdAt: new Date("2025-08-10"),
+    updatedAt: new Date("2025-08-12"),
   },
   {
     id: "2",
@@ -70,8 +70,8 @@ const MOCK_TASKS: Task[] = [
     status: "In Progress",
     priority: "Medium",
     dueDate: new Date("2025-20-05"),
-    createdAt: new Date("2025-08-18"),
-    updatedAt: new Date("2025-08-19"),
+    createdAt: new Date("2025-08-08"),
+    updatedAt: new Date("2025-08-09"),
   },
   {
     id: "8",
@@ -79,8 +79,8 @@ const MOCK_TASKS: Task[] = [
     description: "Configure automated testing and deployment workflows",
     status: "To Do",
     priority: "Low",
-    createdAt: new Date("2025-08-19"),
-    updatedAt: new Date("2025-08-19"),
+    createdAt: new Date("2025-08-12"),
+    updatedAt: new Date("2025-08-12"),
   },
 ]
 
