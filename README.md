@@ -2,7 +2,7 @@
 
 A comprehensive task management application built with React 19, React Router 7, TypeScript, and modern web technologies. This project demonstrates advanced React patterns, accessibility best practices, performance optimization techniques, and comprehensive testing strategies.
 
-[Live demo](https://task-board-fjelgs891-fabianandres-projects.vercel.app/)
+[Live demo](https://task-board-umber-sigma.vercel.app/)
 
 ## 🚀 Features
 
