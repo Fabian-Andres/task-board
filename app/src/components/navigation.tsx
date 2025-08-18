@@ -16,7 +16,7 @@ export function Navigation() {
     >
       <div className='container mx-auto px-4 py-3 max-w-7xl'>
         <div className='flex items-center justify-between'>
-          <div className='flex items-center gap-4'>
+          <div className='flex items-center gap-4 h-8'>
             <NavLink
               to='/'
               className='flex items-center gap-2 font-semibold text-xl focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 rounded'
@@ -29,7 +29,7 @@ export function Navigation() {
           </div>
           {isTaskDetail && (
             <Button
-              variant='outline'
+              variant='link'
               size='sm'
               asChild
               aria-label='Go back to task list'
