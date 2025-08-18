@@ -98,7 +98,6 @@ export function useTasks() {
     async (taskData: Omit<Task, "id" | "createdAt" | "updatedAt">) => {
       try {
         const newTask = await mockApi.createTask(taskData)
-        console.log("🚀 ~ useTasks ~ newTask:", newTask)
         setTasks((prev) => [...prev, newTask])
         return newTask
       } catch (err) {
