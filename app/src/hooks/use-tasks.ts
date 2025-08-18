@@ -22,7 +22,7 @@ const loadTasksFromStorage = (): Task[] => {
 
     const parsed = JSON.parse(stored)
     // Convert date strings back to Date objects
-    return parsed.map((task: any) => ({
+    return parsed.map((task: Task) => ({
       ...task,
       dueDate: task.dueDate ? new Date(task.dueDate) : undefined,
       createdAt: new Date(task.createdAt),
